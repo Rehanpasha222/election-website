@@ -127,3 +127,53 @@
  <footer>
     © 2025 College Election Commission • Built with HTML, CSS, JS
   </footer>
+  <script>
+    const KEY = 'cvote2025', SEEN = 'cvote:seen';
+    const $ = s => document.querySelector(s);
+
+    function load() {
+      return JSON.parse(localStorage.getItem(KEY) || '{}');
+    }
+    function save(o) {
+      localStorage.setItem(KEY, JSON.stringify(o));
+    }
+    function render() {
+      const o = load();
+      const names = { A:'Aisha', B:'Bharat', C:'Chloe' };
+      const total = (o.A||0)+(o.B||0)+(o.C||0);
+      let html = '';
+      ['A','B','C'].forEach(k => {
+        const c = o[k]||0;
+        const p = total ? Math.round(c*100/total) : 0;
+        html += `<div class="pill">${names[k]}: ${c} (${p}%)</div>`;
+      });
+      $('#tally').innerHTML = html;
+    }
+
+    document.getElementById('voteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (localStorage.getItem(SEEN)) {
+        $('#status').textContent = 'Already voted on this device';
+        return;
+      }
+      const cand = new FormData(e.target).get('cand');
+      const id = $('#sid').value.trim().toUpperCase();
+      if (!/^[A-Z]{2}\d{2}-\d{3}$/.test(id)) {
+        $('#status').textContent = 'Invalid Student ID format';
+        return;
+      }
+      const o = load(); o[cand] = (o[cand]||0) + 1; save(o);
+      localStorage.setItem(SEEN, id);
+      render();
+      $('#status').textContent = 'Vote recorded. Thank you!';
+    });
+
+    document.getElementById('reset').onclick = () => {
+      localStorage.removeItem(SEEN);
+      $('#status').textContent = 'Device unlocked (demo).';
+    };
+
+    render();
+  </script>
+</body>
+</html>
