@@ -84,3 +84,31 @@
     <div class="pill" id="status">Secure • Demo</div>
   </header>
   <main>
+	  <section class="card">
+      <h2>President Election</h2>
+      <p class="muted">Vote once per device. Results are instant (stored locally).</p>
+
+      <form id="voteForm">
+        <fieldset id="cands">
+          <label>
+            <input type="radio" name="cand" value="A" required>
+            Aisha Khan — Team Vision
+          </label>
+          <label>
+            <input type="radio" name="cand" value="B">
+            Bharat Iyer — Students First
+          </label>
+          <label>
+            <input type="radio" name="cand" value="C">
+            Chloe Rao — Green Campus
+          </label>
+        </fieldset>
+
+        <input id="sid" type="text" placeholder="Student ID (e.g., CS25-001)" required>
+
+        <div class="row">
+          <button type="submit">Cast Vote</button>
+          <button type="button" class="ghost" id="reset">Reset</button>
+        </div>
+      </form>
+    </section>
